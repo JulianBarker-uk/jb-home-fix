@@ -11,7 +11,14 @@ const config = {
               h1: {
                 fontWeight: 'normal',
                 marginBottom: '0.25em',
+                color:'#fc6201',
               },
+              h2:{
+                color:'#fc6201',
+              },
+              h3:{
+                color:'#fc6201',
+              }
             },
           ],
         },
