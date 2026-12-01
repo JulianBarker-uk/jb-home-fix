@@ -61,6 +61,11 @@ export const Pages: CollectionConfig<'pages'> = {
       required: true,
     },
     {
+      name: 'layout',
+      type: 'blocks',
+      blocks: [Hero],
+    },
+    {
       type: 'tabs',
       tabs: [
         {

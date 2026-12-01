@@ -23,7 +23,7 @@ export const Logo = (props: Props) => {
       fetchPriority={priority}
       decoding="async"
       className={clsx('max-w-[9.375rem] w-full h-[100px]', className)}
-      src="https://yvnxcpwfzwfavbio.public.blob.vercel-storage.com/JBHomeFix-logo-trans-1.gif"
+      src="https://yvnxcpwfzwfavbio.public.blob.vercel-storage.com/JBHomeFix-logo.png"
     />
   )
 }
