@@ -16,6 +16,8 @@ import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { nestedDocsPlugin } from '@payloadcms/plugin-nested-docs'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
+import nodemailer from 'nodemailer'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -67,7 +69,7 @@ export default buildConfig({
   }),
   collections: [Pages, Posts, Media, Categories, Users],
   //cors: [getServerSideURL()].filter(Boolean),
-  cors: [getServerSideURL(), "https://jb-home-fix.vercel.app/", "https://https://vercel.com/", "https://jb-homefix.co.uk" ].filter(Boolean),
+  cors: [getServerSideURL(), "https://jb-home-fix.vercel.app/", "https://https://vercel.com/", "https://jbhomefix.co.uk", "https://www.jbhomefix.co.uk" ].filter(Boolean),
   csrf: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
   plugins: [
@@ -109,4 +111,17 @@ export default buildConfig({
     },
     tasks: [],
   },
+  email: nodemailerAdapter({
+    defaultFromAddress: 'info@jbhomefix.co.uk',
+    defaultFromName: 'JBHomeFix',
+    // Any Nodemailer transport
+    transport: await nodemailer.createTransport({
+      host: process.env.SMTP_HOST,
+      port: 587,
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+      },
+    }),
+  }),
 })
