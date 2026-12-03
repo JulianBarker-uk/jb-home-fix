@@ -126,9 +126,9 @@ export default buildConfig({
       auth: {
         type: 'OAuth2',
         user:'julian@juliansmail.uk',
-        clientId: process.env.ClientId, // '25077512731-l67nrf0n5joklfuj6kiiqchse5bed6am.apps.googleusercontent.com',//process.env.SMTP_USER,
-        clientSecret: process.env.ClientId, //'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',
-        refreshToken: process.env.RefreshToken,//'1//04x3077pCZl-vCgYIARAAGAQSSQF-L9IrBLaX_uiqhdvTOl-RKrYlsEVpIsuP7Wcs2Diy_ShSit0Rl_bQuTHTgs2WyHmAzVfWlnPypt61vx749D2klwgRZRppspg',
+        clientId: process.env.ClientId,
+        clientSecret: process.env.ClientId,
+        refreshToken: process.env.RefreshToken,
         //pass: process.env.SMTP_PASS,
       },
     }),
