@@ -126,9 +126,9 @@ export default buildConfig({
       auth: {
         type: 'OAuth2',
         user:'julian@juliansmail.uk',
-        clientId: process.env.ClientId,
-        clientSecret: process.env.ClientId,
-        refreshToken: process.env.RefreshToken,
+        clientId: process.env.OAUTH_ClientId,
+        clientSecret: process.env.OAUTH_ClientId,
+        refreshToken: process.env.OAUTH_RefreshToken,
         //pass: process.env.SMTP_PASS,
       },
     }),
