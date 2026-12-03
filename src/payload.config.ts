@@ -70,7 +70,7 @@ export default buildConfig({
   }),
   collections: [Pages, Posts, Media, Categories, Users],
   //cors: [getServerSideURL()].filter(Boolean),
-  cors: [getServerSideURL(), "https://jb-home-fix.vercel.app/", "https://https://vercel.com/", "https://jbhomefix.co.uk", "https://www.jbhomefix.co.uk" ].filter(Boolean),
+  cors: [getServerSideURL(), "https://jb-home-fix.vercel.app/", "https://https://vercel.com/", "https://jbhomefix.co.uk", "https://www.jbhomefix.co.uk", "https://smtp.google.com" ].filter(Boolean),
   csrf: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
   plugins: [
@@ -121,10 +121,15 @@ export default buildConfig({
     // Any Nodemailer transport
     transport: await nodemailer.createTransport({
       host: process.env.SMTP_HOST,
-      port: 465,
+      // port: 587,
+      // secure:true,
       auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
+        type: 'OAuth2',
+        user:'julian@juliansmail.uk',
+        clientId: '25077512731-l67nrf0n5joklfuj6kiiqchse5bed6am.apps.googleusercontent.com',//process.env.SMTP_USER,
+        clientSecret: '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',
+        refreshToken: '1//04x3077pCZl-vCgYIARAAGAQSSQF-L9IrBLaX_uiqhdvTOl-RKrYlsEVpIsuP7Wcs2Diy_ShSit0Rl_bQuTHTgs2WyHmAzVfWlnPypt61vx749D2klwgRZRppspg',
+        //pass: process.env.SMTP_PASS,
       },
     }),
   }),
