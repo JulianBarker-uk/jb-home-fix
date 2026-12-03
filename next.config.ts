@@ -19,12 +19,12 @@ const nextConfig: NextConfig = {
       {
         source: '/api/:path*',
         headers: [
-          { key: 'Access-Control-Allow-Origin', value: 'https://jbhomefix.co.uk/' },
+          { key: 'Access-Control-Allow-Origin', value: 'https://jbhomefix.co.uk' },
           { key: 'Access-Control-Allow-Methods', value: 'GET, POST, OPTIONS, PUT' },
           { key: 'Access-Control-Allow-Headers', value: 'Content-Type, Authorization' },
         ],
       },
-    ];
+    ]
   },
   sassOptions: {
     loadPaths: ['./node_modules/@payloadcms/ui/dist/scss/'],
