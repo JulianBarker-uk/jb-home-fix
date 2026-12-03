@@ -121,7 +121,7 @@ export default buildConfig({
     // Any Nodemailer transport
     transport: await nodemailer.createTransport({
       host: process.env.SMTP_HOST,
-      port: 587,
+      port: 465,
       auth: {
         user: process.env.SMTP_USER,
         pass: process.env.SMTP_PASS,
