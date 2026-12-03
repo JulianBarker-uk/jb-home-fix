@@ -70,7 +70,14 @@ export default buildConfig({
   }),
   collections: [Pages, Posts, Media, Categories, Users],
   //cors: [getServerSideURL()].filter(Boolean),
-  cors: [getServerSideURL(), "https://jb-home-fix.vercel.app/", "https://https://vercel.com/", "https://jbhomefix.co.uk", "https://www.jbhomefix.co.uk", "https://smtp.google.com" ].filter(Boolean),
+  cors: [
+    getServerSideURL(),
+    'https://jb-home-fix.vercel.app/',
+    'https://https://vercel.com/',
+    'https://jbhomefix.co.uk',
+    'https://www.jbhomefix.co.uk',
+    'https://smtp.google.com',
+  ].filter(Boolean),
   csrf: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
   plugins: [
@@ -82,12 +89,11 @@ export default buildConfig({
       token: process.env.BLOB_READ_WRITE_TOKEN || '',
       clientUploads: true,
     }),
-     nestedDocsPlugin({
-       collections: ['pages'],
-       generateLabel: (_, doc) => String(doc.title),
-       generateURL: (docs) =>
-         docs.reduce((url, doc) => `${url}/${String(doc.slug)}`, ''),
-      })//,
+    nestedDocsPlugin({
+      collections: ['pages'],
+      generateLabel: (_, doc) => String(doc.title),
+      generateURL: (docs) => docs.reduce((url, doc) => `${url}/${String(doc.slug)}`, ''),
+    }), //,
     //  formBuilderPlugin({
     //   redirectRelationships: ['pages'],
     //  }),
@@ -125,9 +131,9 @@ export default buildConfig({
       // secure:true,
       auth: {
         type: 'OAuth2',
-        user:'julian@juliansmail.uk',
+        user: 'julian@juliansmail.uk',
         clientId: process.env.OAUTH_ClientId,
-        clientSecret: process.env.OAUTH_ClientId,
+        clientSecret: process.env.OAUTH_ClientSecret,
         refreshToken: process.env.OAUTH_RefreshToken,
         //pass: process.env.SMTP_PASS,
       },
