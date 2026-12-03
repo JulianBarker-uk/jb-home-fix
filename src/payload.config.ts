@@ -16,6 +16,7 @@ import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { nestedDocsPlugin } from '@payloadcms/plugin-nested-docs'
+import { formBuilderPlugin } from '@payloadcms/plugin-form-builder'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import nodemailer from 'nodemailer'
 
@@ -86,7 +87,10 @@ export default buildConfig({
        generateLabel: (_, doc) => String(doc.title),
        generateURL: (docs) =>
          docs.reduce((url, doc) => `${url}/${String(doc.slug)}`, ''),
-     }),
+      })//,
+    //  formBuilderPlugin({
+    //   redirectRelationships: ['pages'],
+    //  }),
   ],
   secret: process.env.PAYLOAD_SECRET,
   sharp,
