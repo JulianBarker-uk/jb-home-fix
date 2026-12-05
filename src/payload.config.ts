@@ -78,7 +78,7 @@ export default buildConfig({
     'https://www.jbhomefix.co.uk/',
     'https://smtp.google.com/',
   ].filter(Boolean),
-  csrf: [getServerSideURL()].filter(Boolean),
+  csrf: [getServerSideURL(), 'https://jbhomefix.co.uk/'].filter(Boolean),
   globals: [Header, Footer],
   plugins: [
     ...plugins,
@@ -126,7 +126,8 @@ export default buildConfig({
     defaultFromName: 'JBHomeFix',
     // Any Nodemailer transport
     transport: await nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
+      //st: process.env.SMTP_HOST,
+      service: 'gmail',
       // port: 587,
       // secure:true,
       auth: {
